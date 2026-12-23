@@ -1,0 +1,19 @@
+# thefuture
+
+> Simple starter site with one page to get you started
+
+## Home
+
+Source: /app/815f1cfc810a6b27/_sites/thefuture/home
+
+<p>This site was made out of thin air with no install.</p>
+<video-player source="https://www.youtube.com/watch?v=LrS7dqokTLE" data-width="75" data-margin="center" resource="#0d18129d-8f38-da7b-2a9c-7ec99c5135e3" prefix="oer:http://oerschema.org/ schema:http://schema.org/ dc:http://purl.org/dc/terms/ foaf:http://xmlns.com/foaf/0.1/ cc:http://creativecommons.org/ns# bib:http://bib.schema.org " accent-color="grey" typeof="oer:MediaObject" crossorigin="anonymous" sticky-corner="none" lang="en" source-data="[{&quot;src&quot;:&quot;https://www.youtube.com/embed/LrS7dqokTLE&quot;,&quot;type&quot;:&quot;&quot;}]"><div slot="prog-fallback" data-prog-fallback=""><p><a href="https://www.youtube.com/watch?v=LrS7dqokTLE">https://www.youtube.com/watch?v=LrS7dqokTLE</a></p></div></video-player>
+
+## The end of the web
+
+Source: /app/815f1cfc810a6b27/_sites/thefuture/the-end-of-the-web
+
+<p>There is no containing what this technology will bring forth onto the continent. Total ownership, distribution, remixability, no need for understanding of how something gets somewhere. Just that it always can, will always work, costs little to nothing to run, and can be owned and modified by humans and AIs a like.</p>
+<p>Ubiquity.</p>
+<p></p>
+<media-image source="https://images-assets.nasa.gov/image/KSC-20230530-PH-RKL02_0001/KSC-20230530-PH-RKL02_0001~medium.jpg" alt="TROPICS Rocket Launch" citation="Rocket Lab" caption="The first stage of a Rocket Lab Electron rocket ignites at liftoff from Pad B, Launch Complex 1, in Māhia, New Zealand, at 11:46 p.m. EDT on Thursday, May 25 (3:46 p.m. NZST Friday, May 26) carrying the final pair of NASA’s Time-Resolved Observations of Precipitation structure and storm Intensity with a Constellation of Smallsats (TROPICS) CubeSats secured in the payload fairing atop the rocket. The successful launch placed the final pair of TROPICS CubeSats into orbit, completing the constellation. TROPICS will provide data on temperature, precipitation, water vapor, and clouds by measuring microwave frequencies, providing insight into storm formation and intensification. " resource="#33a0b161-73c4-25a1-3a49-2086e84754be" prefix="oer:http://oerschema.org/ schema:http://schema.org/ dc:http://purl.org/dc/terms/ foaf:http://xmlns.com/foaf/0.1/ cc:http://creativecommons.org/ns# bib:http://bib.schema.org " accent-color="grey" typeof="oer:MediaObject" size="wide" offset="none" schema-resource-id="#33a0b161-73c4-25a1-3a49-2086e84754be" modal-title="The first stage of a Rocket Lab Electron rocket ignites at liftoff from Pad B, Launch Complex 1, in Māhia, New Zealand, at 11:46 p.m. EDT on Thursday, May 25 (3:46 p.m. NZST Friday, May 26) carrying the final pair of NASA’s Time-Resolved Observations of Precipitation structure and storm Intensity with a Constellation of Smallsats (TROPICS) CubeSats secured in the payload fairing atop the rocket. The successful launch placed the final pair of TROPICS CubeSats into orbit, completing the constellation. TROPICS will provide data on temperature, precipitation, water vapor, and clouds by measuring microwave frequencies, providing insight into storm formation and intensification. " _has-caption=""></media-image>

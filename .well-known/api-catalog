@@ -1,0 +1,32 @@
+{
+  "linkset": [
+    {
+      "anchor": "/app/815f1cfc810a6b27/_sites/thefuture/",
+      "item": [
+        {
+          "href": "/app/815f1cfc810a6b27/_sites/thefuture/x/api",
+          "rel": "service"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "/app/815f1cfc810a6b27/_sites/thefuture/x/api/openapi.json?profile=public",
+          "type": "application/json",
+          "title": "Public profile: operations that work without logging in"
+        },
+        {
+          "href": "/app/815f1cfc810a6b27/_sites/thefuture/x/api/openapi",
+          "type": "application/json"
+        },
+        {
+          "href": "/app/815f1cfc810a6b27/_sites/thefuture/x/api/openapi.json",
+          "type": "application/json"
+        },
+        {
+          "href": "/app/815f1cfc810a6b27/_sites/thefuture/x/api/openapi.yaml",
+          "type": "application/yaml"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>thefuture</title>
+    <link>/app/4b55076ca54beb29/_sites/thefuture/</link>
+    <description>Simple starter site with one page to get you started</description>
+    <copyright>Copyright (C) 2026 /app/4b55076ca54beb29/_sites/thefuture</copyright>
+    <language>en-US</language>
+    <lastBuildDate>Wed, 23 Dec 2026 15:18:01 GMT</lastBuildDate>
+    <generator>HAXcms</generator>
+    <atom:link href="/app/4b55076ca54beb29/_sites/thefuture/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Home</title>
+      <link>/app/4b55076ca54beb29/_sites/thefuture/home</link>
+      <description>This site was made out of thin air with no install. https://www.youtube.com/watch?v=LrS7dqokTLE</description>
+      <guid>/app/4b55076ca54beb29/_sites/thefuture/home</guid>
+      <pubDate>Wed, 23 Dec 2026 15:11:02 GMT</pubDate>
+    </item>
+    <item>
+      <title>The end of the web</title>
+      <link>/app/4b55076ca54beb29/_sites/thefuture/the-end-of-the-web</link>
+      <description>There is no containing what this technology will bring forth onto the continent. Total ownership, distribution, remixability, no need for understanding of how something gets somewhere. Just that it always can, will always work, costs little to nothing to run, and can be owned and modified by humans and AIs a like. Ubiquity.</description>
+      <guid>/app/4b55076ca54beb29/_sites/thefuture/the-end-of-the-web</guid>
+      <pubDate>Wed, 23 Dec 2026 15:11:56 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

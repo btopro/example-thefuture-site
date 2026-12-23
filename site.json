@@ -1,0 +1,112 @@
+{
+    "id": "c451de3c-f38a-4736-a841-6635dac38cbc",
+    "title": "thefuture",
+    "author": "",
+    "description": "Simple starter site with one page to get you started",
+    "license": "by-sa",
+    "metadata": {
+        "author": {},
+        "site": {
+            "name": "thefuture",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+                "lang": "en-US",
+                "publishPagesOn": true,
+                "canonical": true,
+                "pathauto": true
+            },
+            "created": 1798038662,
+            "updated": 1798039081,
+            "git": {
+                "vendor": "github",
+                "branch": "gh-pages"
+            }
+        },
+        "theme": {
+            "element": "night-draft-theme",
+            "path": "@haxtheweb/night-draft-theme/night-draft-theme.js",
+            "name": "Night Draft",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-night-draft-theme-thumb.jpg",
+            "description": "A moody blog or writing portfolio where each post is a letter typed onto paper under a desk lamp at night.",
+            "category": [
+                "Blog",
+                "Portfolio"
+            ],
+            "hidden": false,
+            "priority": 30,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Single column",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {
+                "icon": "icons:record-voice-over",
+                "hexCode": "#3f51b5",
+                "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+        },
+        "node": {
+            "fields": {}
+        },
+        "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+        }
+    },
+    "items": [
+        {
+            "id": "item-home-default-starter",
+            "indent": 0,
+            "location": "pages/item-home-default-starter/index.html",
+            "slug": "home",
+            "order": 0,
+            "parent": null,
+            "title": "Home",
+            "description": "This site was made out of thin air with no install.",
+            "metadata": {
+                "published": true,
+                "hideInMenu": false,
+                "locked": false,
+                "created": 1798038662,
+                "updated": 1798038703,
+                "overridePathauto": false,
+                "linkTarget": "_self",
+                "readtime": 1,
+                "videos": [
+                    "https://www.youtube.com/watch?v=LrS7dqokTLE"
+                ],
+                "images": [],
+                "files": []
+            }
+        },
+        {
+            "id": "item-a6f2c806-8816-415b-a644-68f3cbd03373",
+            "indent": 0,
+            "location": "pages/item-a6f2c806-8816-415b-a644-68f3cbd03373/index.html",
+            "slug": "the-end-of-the-web",
+            "order": 1,
+            "parent": null,
+            "title": "The end of the web",
+            "description": "There is no containing what this technology will bring forth onto the continent. Total ownership, distribution, remixability, no need for understanding of how something gets somewhere. Just that it al",
+            "metadata": {
+                "published": true,
+                "locked": false,
+                "hideInMenu": false,
+                "created": 1798038716,
+                "updated": 1798039081,
+                "images": [
+                    "https://images-assets.nasa.gov/image/KSC-20230530-PH-RKL02_0001/KSC-20230530-PH-RKL02_0001~medium.jpg"
+                ],
+                "videos": [],
+                "overridePathauto": false,
+                "linkTarget": "_self",
+                "readtime": 1,
+                "files": []
+            }
+        }
+    ],
+    "location": "/app/cb74e49af9519fda/_sites/thefuture/index.html"
+}

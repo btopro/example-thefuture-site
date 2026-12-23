@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<item>
+<id>item-home-default-starter</id>
+<indent>0</indent>
+<location>pages/item-home-default-starter/index.xml</location>
+<slug>home</slug>
+<order>0</order>
+<parent></parent>
+<title>Home</title>
+<description>This site was made out of thin air with no install.</description>
+<metadata>
+<published>true</published>
+<hideInMenu>false</hideInMenu>
+<locked>false</locked>
+<created>1798038662</created>
+<updated>1798038703</updated>
+<overridePathauto>false</overridePathauto>
+<linkTarget>_self</linkTarget>
+<readtime>1</readtime>
+<videos>
+<item>https://www.youtube.com/watch?v=LrS7dqokTLE</item>
+</videos>
+<images>
+</images>
+<files>
+</files>
+</metadata>
+<content><![CDATA[
+<p>This site was made out of thin air with no install.</p>
+<video-player source="https://www.youtube.com/watch?v=LrS7dqokTLE" data-width="75" data-margin="center" resource="#0d18129d-8f38-da7b-2a9c-7ec99c5135e3" prefix="oer:http://oerschema.org/ schema:http://schema.org/ dc:http://purl.org/dc/terms/ foaf:http://xmlns.com/foaf/0.1/ cc:http://creativecommons.org/ns# bib:http://bib.schema.org " accent-color="grey" typeof="oer:MediaObject" crossorigin="anonymous" sticky-corner="none" lang="en" source-data="[{&quot;src&quot;:&quot;https://www.youtube.com/embed/LrS7dqokTLE&quot;,&quot;type&quot;:&quot;&quot;}]"><div slot="prog-fallback" data-prog-fallback=""><p><a href="https://www.youtube.com/watch?v=LrS7dqokTLE">https://www.youtube.com/watch?v=LrS7dqokTLE</a></p></div></video-player>
+]]></content>
+</item>

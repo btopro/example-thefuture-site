@@ -1,0 +1,27 @@
+# thefuture
+
+> Simple starter site with one page to get you started
+
+HAXcms is a file-based CMS: authored pages and metadata are stored as portable files, not locked into a database-only workflow.
+The canonical site structure is `site.json`, represented in JSON Outline Schema (`id`, `parent`, `order`, `slug`, `location`, and `metadata`).
+Use HAX CLI and ecosystem tooling to maintain human-authored content while keeping machine-readable outputs synchronized.
+Managed files (feeds, search indexes, manifests, and this `llms.txt`) are generated artifacts and should be rebuilt by tooling.
+
+## Core resources
+- [site.json](/app/815f1cfc810a6b27/_sites/thefuture/site.json): Canonical site manifest and navigation tree in JSON Outline Schema format.
+- [llms.txt](/app/815f1cfc810a6b27/_sites/thefuture/llms.txt): LLM-oriented guide to this site and its machine-readable resources.
+- [llms-full.txt](/app/815f1cfc810a6b27/_sites/thefuture/llms-full.txt): The whole site as one markdown document, in outline order.
+- [Whole site as HTML](/app/815f1cfc810a6b27/_sites/thefuture/x/api/v1/site/export/html): Every page in one HTML document.
+- [AGENTS.md](/app/815f1cfc810a6b27/_sites/thefuture/AGENTS.md): Instructions for AI agents working on this site's files.
+
+## Pages
+- [Home](/app/815f1cfc810a6b27/_sites/thefuture/pages/item-home-default-starter/index.md): This site was made out of thin air with no install.
+- [The end of the web](/app/815f1cfc810a6b27/_sites/thefuture/pages/item-a6f2c806-8816-415b-a644-68f3cbd03373/index.md): There is no containing what this technology will bring forth onto the continent.
+
+## Optional
+- [Search index](/app/815f1cfc810a6b27/_sites/thefuture/lunrSearchIndex.json): Lunr corpus for quick full-text retrieval.
+- [RSS feed](/app/815f1cfc810a6b27/_sites/thefuture/rss.xml): Site updates in RSS format.
+- [Atom feed](/app/815f1cfc810a6b27/_sites/thefuture/atom.xml): Site updates in Atom format.
+- [Sitemap](/app/815f1cfc810a6b27/_sites/thefuture/sitemap.xml): URL-level discovery map for the published site.
+- [Agent skills](/app/815f1cfc810a6b27/_sites/thefuture/.well-known/agent-skills/index.json): Agent Skills discovery index (agentskills.io v0.2.0) listing skills that teach an agent how to read, author, audit, and remix this site.
+- [HAX skill catalog](https://raw.githubusercontent.com/haxtheweb/praw/stable/skills/index.json): Every HAX agent skill, maintained in PRAW; fetch skills this site does not ship from here.

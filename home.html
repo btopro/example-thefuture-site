@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <script data-haxcms-static-route>
+    (function () {
+      var route = "/home";
+      var pathname = globalThis.location.pathname;
+      try {
+        pathname = decodeURIComponent(pathname);
+      } catch (e) {}
+      if (pathname.substring(pathname.length - 11) === "/index.html") {
+        pathname = pathname.substring(0, pathname.length - 11);
+      }
+      while (pathname.charAt(pathname.length - 1) === "/") {
+        pathname = pathname.substring(0, pathname.length - 1);
+      }
+      if (pathname.length < route.length || pathname.substring(pathname.length - route.length) !== route) {
+        return;
+      }
+      var base = document.createElement("base");
+      base.setAttribute("href", pathname.substring(0, pathname.length - route.length) + "/");
+      document.head.appendChild(base);
+      var raw = globalThis.location.pathname;
+      if ((raw.charAt(raw.length - 1) === "/" || raw.substring(raw.length - 11) === "/index.html") && globalThis.history && globalThis.history.replaceState) {
+        globalThis.history.replaceState(globalThis.history.state, "", pathname + globalThis.location.search + globalThis.location.hash);
+      }
+    })();
+  </script>
+  <script>
+    // attempt to correctly set the base without knowing where we're installed fully...
+    // haxtheweb/issues#3427: a static export (site:build-static) or a generator
+    // that knows where the site lives says so in <meta name="haxcms-base-path">
+    // ahead of this script. A path ("/dept/handbook/") is the base as given.
+    // "./" is the folder this file was loaded from: a static host serves the
+    // site's index.html for its own folder, and deep links come back through
+    // 404.html as <folder>/?p=/route.
+    var haxcmsBasePath = document.querySelector ? document.querySelector('meta[name="haxcms-base-path"]') : null;
+    haxcmsBasePath = haxcmsBasePath ? String(haxcmsBasePath.getAttribute('content') || '').trim() : '';
+    if (haxcmsBasePath === './') {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.lastIndexOf('/') + 1) + "' />");
+    }
+    else if (/^\/(?!\/)([^'"<>\s\\]*\/)?$/.test(haxcmsBasePath)) {
+      document.write("<base href='" + haxcmsBasePath + "' />");
+    }
+    else if (document.location.pathname.indexOf('/_sites/') != -1) {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.indexOf('/', document.location.pathname.indexOf('/_sites/') + 8)) + "/' />");
+    }
+    else if (document.location.pathname.indexOf('/sites/') != -1) {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.indexOf('/', document.location.pathname.indexOf('/sites/') + 7)) + "/' />");
+    }
+    // haxtheweb/issues#3202: a Pages site can sit at any depth (org.github.io/,
+    // org.github.io/repo/ or org.github.io/repo/folder/). Pages only serves this
+    // file for a real folder, and deep links come back through 404.html as
+    // <folder>/?p=/route, so the URL's own folder is the site's folder.
+    // GitLab Pages (user.gitlab.io/project/) and Codeberg Pages
+    // (user.codeberg.page/repo/) serve project sites the same way
+    // (haxtheweb/issues#3341).
+    else if (/(^|\.)(github\.io|gitlab\.io|codeberg\.page)$/.test(globalThis.location.hostname)) {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.lastIndexOf('/') + 1) + "' />");
+    }
+    else {
+      document.write("<base href='/' />");
+    }
+    var mangedSEO = document.querySelectorAll('[data-managed-seo]');
+    for (var i = 0; i < mangedSEO.length; i++) {
+      var seoTag = mangedSEO[i];
+      seoTag.setAttribute('content', document.location.href);
+    }
+  </script>
+  <script data-haxcms-cdn-check>
+    // decides where build/ comes from; site:build-static replaces this with
+    // its own answer when it knows it (haxtheweb/issues#3429)
+    (function() {
+      var cdn = "./";
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('HEAD', './build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js', false);
+        xhr.send();
+        if (xhr.status >= 400) {
+          cdn = "https://cdn.hax.cloud/cdn/";
+        }
+      } catch (e) {}
+      globalThis.__appCDN = cdn;
+      // haxtheweb/issues#3428: the import map is written here, once the
+      // check above knows where build/ comes from, so a custom theme in
+      // custom/build/ imports @haxtheweb/* from that same place. A fixed map
+      // in the markup always pointed at the CDN, so a site that ships its own
+      // build/ ran core from ./build/ and the custom theme from the CDN: two
+      // copies of every element it imported. An import map added by a script
+      // counts as long as no module has started loading, and nothing has yet.
+      var importmap = document.createElement("script");
+      importmap.type = "importmap";
+      importmap.textContent = JSON.stringify({
+        scopes: {
+          "./custom/build/": {
+            "@haxtheweb/": cdn + "build/es6/node_modules/@haxtheweb/"
+          }
+        }
+      });
+      document.currentScript.after(importmap);
+    })();
+  </script>
+  
+  
+  <link rel="preload" href="./build.js" as="script" />
+  <link rel="preload" href="./build-haxcms.js" as="script" />
+  <link rel="preload" data-haxcms-cdn-href="./wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-router.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/HAXCMSThemeWiring.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/HAXCMSLitElementTheme.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/utils/utils.js" crossorigin="anonymous" />
+  <link rel="modulepreload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/night-draft-theme/night-draft-theme.js" crossorigin="anonymous" />
+
+  <link rel="preload" href="./pages/item-home-default-starter/index.html" as="fetch" crossorigin="anonymous" fetchpriority="high" />
+  <script data-haxcms-boot>(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js","@haxtheweb/night-draft-theme/night-draft-theme.js"].forEach(function(p){import(c+p).catch(function(){});});})();</script>
+  <!-- Cross-document view transitions between HAX documents (haxtheweb/issues#3468). Kept byte-identical in haxcms-nodejs (src/lib/viewTransitions.html) and haxcms-php (system/backend/php/lib/viewTransitions.html). -->
+  <style id="haxcms-view-transitions">
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+    ::view-transition-group(haxcms-site) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); overflow: clip; }
+    ::view-transition-old(haxcms-site), ::view-transition-new(haxcms-site) { width: 100%; height: 100%; object-fit: cover; object-position: top center; animation-duration: 420ms; }
+    html:active-view-transition-type(to-site)::view-transition-old(root), html:active-view-transition-type(to-workbench)::view-transition-old(root) { animation: 180ms ease-out both haxcms-vt-fade-out; }
+    html:active-view-transition-type(to-site)::view-transition-new(root), html:active-view-transition-type(to-workbench)::view-transition-new(root) { animation: 300ms ease-out 80ms both haxcms-vt-fade-in; }
+    html:active-view-transition-type(site-to-site)::view-transition-old(root) { animation: 240ms ease-in both haxcms-vt-out-start; }
+    html:active-view-transition-type(site-to-site)::view-transition-new(root) { animation: 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both haxcms-vt-in-end; }
+    @keyframes haxcms-vt-fade-out { to { opacity: 0; } }
+    @keyframes haxcms-vt-fade-in { from { opacity: 0; } }
+    @keyframes haxcms-vt-out-start { to { opacity: 0; transform: translateX(-48px); } }
+    @keyframes haxcms-vt-in-end { from { opacity: 0; transform: translateX(48px); } }
+    html[dir="rtl"]:active-view-transition-type(site-to-site)::view-transition-old(root) { animation-name: haxcms-vt-out-end; }
+    html[dir="rtl"]:active-view-transition-type(site-to-site)::view-transition-new(root) { animation-name: haxcms-vt-in-start; }
+    @keyframes haxcms-vt-out-end { to { opacity: 0; transform: translateX(48px); } }
+    @keyframes haxcms-vt-in-start { from { opacity: 0; transform: translateX(-48px); } }
+  </style>
+  <script id="haxcms-view-transitions-script">
+    // Inline and classic on purpose: pagereveal fires before module scripts
+    // run. Names the shared element and sets the transition type; the opt-in
+    // itself is the @view-transition rule above, which both documents have.
+    (function () {
+      var NAME = "haxcms-site";
+      var KEY = "haxcms-view-transitions";
+      // a site lives at <anything>/sites/<name>/ or /_sites/<name>/; anything else is the workbench
+      function siteRootOf(href) {
+        try {
+          var m = new URL(href, document.baseURI).pathname.match(/^(.*\/_?sites\/[^/]+\/)/);
+          return m ? m[1] : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function typeFor(fromSite, toSite) {
+        if (!fromSite && toSite) return "to-site";
+        if (fromSite && !toSite) return "to-workbench";
+        if (fromSite && toSite && fromSite !== toSite) return "site-to-site";
+        return null;
+      }
+      // workbench cards (app-hax-site-bar) in shadow roots, page or not
+      function eachCard(callback) {
+        (function walk(root) {
+          var all = root.querySelectorAll("*");
+          for (var i = 0; i < all.length; i++) {
+            if (all[i].tagName === "APP-HAX-SITE-BAR") callback(all[i]);
+            if (all[i].shadowRoot) walk(all[i].shadowRoot);
+          }
+        })(document);
+      }
+      function preview(card) {
+        return card && typeof card.viewTransitionPreview === "function" ? card.viewTransitionPreview() : null;
+      }
+      // a view-transition-name inside a shadow root is not captured across
+      // documents, so a light DOM copy of the card's preview stands in for it
+      var ghostEl = null;
+      function ghost(p) {
+        ghostEl = document.createElement("div");
+        ghostEl.setAttribute("aria-hidden", "true");
+        ghostEl.style.cssText = "position:fixed;left:" + (p.rect.left - scrollX) + "px;top:" + (p.rect.top - scrollY) + "px;width:" + p.rect.width + "px;height:" + p.rect.height + "px;border-radius:" + (p.radius || "0") + ";overflow:hidden;pointer-events:none;z-index:2147483647;view-transition-name:" + NAME;
+        if (p.src) {
+          var img = document.createElement("img");
+          img.alt = "";
+          img.src = p.src;
+          img.style.cssText = "width:100%;height:100%;object-fit:cover;object-position:top left;display:block";
+          ghostEl.appendChild(img);
+        }
+        document.documentElement.appendChild(ghostEl);
+      }
+      function dropGhost() {
+        if (ghostEl) ghostEl.remove();
+        ghostEl = null;
+      }
+      function siteBox() {
+        return document.querySelector("haxcms-site-builder");
+      }
+      // old document: name what is leaving, say where we are going
+      addEventListener("pageswap", function (e) {
+        if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+        var toSite = siteRootOf(e.activation.entry.url);
+        var type = typeFor(siteRootOf(location.href), toSite);
+        if (!type) return;
+        e.viewTransition.types.add(type);
+        if (type === "to-site") {
+          // every card's place, so coming back from any site has a card to land in
+          var places = {};
+          eachCard(function (card) {
+            var p = preview(card);
+            var site = siteRootOf(card.siteUrl || "");
+            if (p && site) {
+              places[site] = p;
+              if (site === toSite) ghost(p);
+            }
+          });
+          try { sessionStorage.setItem(KEY, JSON.stringify(places)); } catch (err) {}
+        } else if (type === "to-workbench" && siteBox()) {
+          siteBox().style.viewTransitionName = NAME;
+        }
+      });
+      // new document: name what is arriving
+      addEventListener("pagereveal", function (e) {
+        if (!e.viewTransition) return;
+        var act = window.navigation && navigation.activation;
+        var from = act && act.from ? act.from.url : null;
+        if (!from) return;
+        var fromSite = siteRootOf(from);
+        var type = typeFor(fromSite, siteRootOf(location.href));
+        if (!type) return;
+        e.viewTransition.types.add(type);
+        if (type === "to-site" && siteBox()) {
+          siteBox().style.viewTransitionName = NAME;
+          e.viewTransition.finished.finally(function () { siteBox().style.removeProperty("view-transition-name"); });
+        } else if (type === "to-workbench") {
+          // the live card when the workbench comes back from the back/forward
+          // cache, otherwise where the card was when we left
+          var p = null;
+          eachCard(function (card) { if (!p && siteRootOf(card.siteUrl || "") === fromSite) p = preview(card); });
+          if (!p) {
+            try {
+              var saved = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+              if (saved && saved[fromSite]) p = saved[fromSite];
+            } catch (err) {}
+          }
+          if (p) {
+            ghost(p);
+            e.viewTransition.finished.finally(dropGhost);
+          }
+        }
+      });
+      // back/forward cache: a page comes back with its copy still on it
+      addEventListener("pageshow", function (e) { if (e.persisted) dropGhost(); });
+    })();
+  </script>
+  <link rel="preload" data-haxcms-cdn-href="./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css" as="style" />
+  <link rel="llms" href="llms.txt" title="LLM Content Map" />
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="Markdown Summary" />
+  <link rel="alternate" type="text/markdown" href="llms-full.txt" title="Full Site as Markdown" />
+  <link rel="https://agentskills.io/rels/skills-index" type="application/json" href=".well-known/agent-skills/index.json" title="Agent Skills Discovery Index" />
+  <meta name="generator" content="HAXcms">
+  <link rel="alternate" type="application/json" href="/home.json" />
+  <link rel="alternate" type="application/yaml" href="/home.yaml" />
+  <link rel="alternate" type="application/xml" href="/home.xml" />
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+  <title>thefuture | Home</title>
+  <link rel="icon" href="assets/favicon.png">
+  <meta name="theme-color" content="#3f51b5">
+  <meta name="robots" content="index, follow" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Home">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Home">
+
+  <link rel="apple-touch-icon" sizes="48x48" href="assets/icon-48x48.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="assets/icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="96x96" href="assets/icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="assets/icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192x192.png">
+
+  <meta name="msapplication-TileImage" content="assets/icon-144x144.png">
+  <meta name="msapplication-TileColor" content="#3f51b5">
+  <meta name="msapplication-tap-highlight" content="no">
+        
+  <meta name="description" content="This site was made out of thin air with no install." />
+  <meta name="og:site_name" property="og:site_name" content="thefuture" />
+  <meta name="og:title" property="og:title" content="Home" />
+  <meta name="og:type" property="og:type" content="website" />
+  <meta name="og:description" property="og:description" content="This site was made out of thin air with no install." />
+  <meta name="og:image" property="og:image" content="assets/icon-512x512.png" />
+  <meta name="twitter:card" property="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" property="twitter:title" content="Home" />
+  <meta name="twitter:description" property="twitter:description" content="This site was made out of thin air with no install." />
+  <meta name="twitter:image" property="twitter:image" content="assets/icon-512x512.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"/home#publisher","url":"/home","name":"thefuture","logo":{"@type":"ImageObject","url":"/home/assets/icon-512x512.png"},"description":"Simple starter site with one page to get you started"},{"@type":"WebSite","@id":"/home#website","url":"/home","name":"thefuture","inLanguage":"en-US","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"/home/x/search?search={search_term_string}"},"query-input":"required name=search_term_string"},"publisher":{"@id":"/home#publisher"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","image":{"@type":"ImageObject","url":"/home/assets/icon-512x512.png"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"/home","description":"Free to read; no account or payment needed."}},{"@type":"BreadcrumbList","@id":"/home#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"thefuture","item":"/home"},{"@type":"ListItem","position":2,"name":"Home","item":"/home/home"}]},{"@type":"WebPage","@id":"/home#webpage","url":"/home","name":"Home","description":"This site was made out of thin air with no install.","inLanguage":"en-US","isPartOf":{"@id":"/home#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"/home/assets/icon-512x512.png"},"image":"/home/assets/icon-512x512.png","datePublished":"2026-12-23T15:11:02.000Z","dateModified":"2026-12-23T15:11:43.000Z","publisher":{"@id":"/home#publisher"},"breadcrumb":{"@id":"/home#breadcrumb"},"license":"https://creativecommons.org/licenses/by-sa/4.0/","identifier":"item-home-default-starter"}]}</script>
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" title="Creative Commons: Attribution Share a like" />
+
+
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 98vh;
+    }
+    haxcms-site-builder {
+      display: flow-root; /* children's margins stay inside, so swapping content can't move it */
+      min-height: 100svh;
+    }
+    /* Images in the content the server rendered into the page fit the screen
+       and keep their shape from width/height, so they don't push the text
+       below them down when they finish loading. */
+    haxcms-site-builder:not(:defined) img {
+      max-width: 100%;
+      height: auto;
+    }
+    .haxcms-theme-element:not(:defined) {
+      display: block;
+      min-height: 100svh;
+      padding: 48px 32px;
+      font-size: 20px;
+      background-color: light-dark(#dadada, #222222);
+      color: light-dark(#222222, #dadada);
+    }
+
+  </style>
+  <script data-haxcms-cdn-preloads>
+    // haxtheweb/issues#3428: the shell's preload hints carry their path in
+    // data-haxcms-cdn-href instead of href. With an href in the markup the
+    // browser fetched ./build/ as soon as it saw the link, before the check
+    // at the top of <head> had chosen where build/ is served from, so hosts
+    // without build/ answered every hint with a 404 and the CDN copy was
+    // only requested later by build.js. This runs after the managed head and
+    // points each hint at the place that check chose.
+    (function () {
+      var cdn = globalThis.__appCDN || "./";
+      var links = document.querySelectorAll("link[data-haxcms-cdn-href]");
+      // only the shell's own files (build/ modules, styles and fonts, and
+      // wc-registry.json) are given an address: never a URL with a scheme
+      var shellFile = /^(?:build\/[\w@.\/-]+|wc-registry\.json)$/;
+      for (var i = 0; i < links.length; i++) {
+        var path = links[i].getAttribute("data-haxcms-cdn-href") || "";
+        if (path.indexOf("./") === 0) {
+          path = path.substring(2);
+        }
+        if (shellFile.test(path) && path.indexOf("..") === -1) {
+          links[i].setAttribute("href", cdn + path);
+        }
+      }
+    })();
+  </script>
+  <style id="loadingstyles">
+    /* haxtheweb/issues#3428: the page the server rendered sits under the
+       opaque loading screen until the site is ready. Hidden there, the
+       theme taking it over is not a layout shift (nobody could see it, but
+       CLS counted the whole viewport moving). It shows again the moment the
+       loading screen starts to dissolve (aria-busy="false").
+       haxtheweb/issues#3431: the theme is named too. Themes reveal
+       themselves with their own :host visibility once they have rendered,
+       which overrode the hidden they inherit here, so a theme still settling
+       under the loading screen counted as layout shift. */
+    body:has(> #loading[aria-busy="true"]) haxcms-site-builder,
+    body:has(> #loading[aria-busy="true"]) haxcms-site-builder > .haxcms-theme-element {
+      visibility: hidden;
+    }
+    haxcms-site-builder {
+      display: flow-root;
+    }
+    /* The loading screen: a page that builds itself (blocks drop onto a sheet,
+       a caret blinks once), looping until the site is ready, then finishing
+       and dissolving into the site. Plain CSS + the loadingscript below; no
+       images, fonts or other requests. Colors follow the system light/dark
+       setting. */
+    #loading {
+      color-scheme: light dark;
+      --ld-accent: #3ea39e; /* creekTeal */
+      --ld-bg: light-dark(#f2f2f4, #000321); /* limestoneMaxLight, potentialMidnight */
+      --ld-ink: light-dark(#314d64, #ccdae6); /* slateGray, slateLight */
+      --ld-strong: light-dark(#001e44, #ffffff); /* nittanyNavy, white */
+      --ld-sheet: light-dark(#ffffff, #001e44); /* white, nittanyNavy */
+      --ld-line: light-dark(#a2aaad, #314d64); /* limestoneGray, slateGray */
+      --ld-faint: light-dark(#e4e5e7, #1e407c); /* limestoneLight, beaverBlue */
+      --ld-bar: light-dark(#ccdae6, #314d64); /* slateLight, slateGray */
+      --ld-head: light-dark(#a2aaad, #96bee6); /* limestoneGray, pughBlue */
+      --ld-size: 320px;
+      background-color: var(--ld-bg);
+      color: var(--ld-ink);
+      inset: 0;
+      opacity: 1;
+      position: fixed;
+      z-index: 99999999;
+    }
+    #loading div.messaging {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      left: 0px;
+      position: absolute;
+      right: 0px;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-54%);
+    }
+    #loading div.messaging .ld-label {
+      color: var(--ld-ink);
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+    /* the figure: positions and sizes are in a 300 x 210 grid (--x --y --w --h),
+       scaled by --u so it fits narrow screens; only opacity and transform move */
+    #loading .ld-fig {
+      --u: calc(min(var(--ld-size), 68vw) / 300);
+      flex: none;
+      height: calc(210 * var(--u));
+      position: relative;
+      width: calc(300 * var(--u));
+    }
+    :where(#loading .ld-fig) > span {
+      border-radius: calc(3 * var(--u));
+      box-sizing: border-box;
+      display: block;
+      height: calc(var(--h) * var(--u));
+      left: calc(var(--x) * var(--u));
+      position: absolute;
+      top: calc(var(--y) * var(--u));
+      width: calc(var(--w) * var(--u));
+    }
+    #loading .ld-back {
+      border: 1px solid var(--ld-faint);
+    }
+    #loading .ld-page {
+      background: var(--ld-sheet);
+      border: 1px solid var(--ld-line);
+      border-radius: calc(8 * var(--u)); /* ddd-radius-sm */
+      box-shadow: 0 calc(8 * var(--u)) calc(16 * var(--u)) light-dark(rgba(0, 3, 33, 0.15), rgba(150, 190, 230, 0.1)); /* ddd-boxShadow-md */
+    }
+    #loading .ld-l {
+      animation: 3600ms linear infinite;
+      background: var(--ld-bar);
+      will-change: transform, opacity;
+    }
+    #loading .ld-h {
+      background: var(--ld-head);
+    }
+    #loading .ld-img,
+    #loading .ld-thumb {
+      background: var(--ld-faint);
+      border: 1px solid var(--ld-line);
+      overflow: hidden;
+    }
+    #loading .ld-img::before {
+      background: var(--ld-accent);
+      border-radius: 50%;
+      content: '';
+      height: calc(14 * var(--u));
+      position: absolute;
+      right: calc(16 * var(--u));
+      top: calc(9 * var(--u));
+      width: calc(14 * var(--u));
+    }
+    #loading .ld-img::after,
+    #loading .ld-thumb::after {
+      background: var(--ld-line);
+      clip-path: polygon(0 100%, 0 80%, 24% 44%, 44% 70%, 64% 40%, 100% 78%, 100% 100%);
+      content: '';
+      inset: 0;
+      position: absolute;
+    }
+    #loading .ld-caret {
+      animation: ldc 3600ms step-end infinite;
+      background: var(--ld-strong);
+      border-radius: 1px;
+    }
+    #loading .ld1 { animation-name: ld1; }
+    #loading .ld2 { animation-name: ld2; }
+    #loading .ld3 { animation-name: ld3; }
+    #loading .ld4 { animation-name: ld4; }
+    #loading .ld5 { animation-name: ld5; }
+    #loading .ld6 { animation-name: ld6; }
+    #loading .ld7 { animation-name: ld7; }
+    #loading .ld8 { animation-name: ld8; }
+    #loading .ld9 { animation-name: ld9; }
+    /* one 3600ms loop: each block drops in (staggered), the caret blinks once
+       and stays (built at 2850ms), everything rests, fades, and starts again.
+       Keep LOOP_MS / BUILT_MS in the loadingscript in step with this. */
+    @keyframes ld1 { 0%, 2.8% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 13.3%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld2 { 0%, 15.6% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 26.1%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld3 { 0%, 19.4% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 29.9%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld4 { 0%, 23.3% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 33.8%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld5 { 0%, 33.3% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 43.8%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld6 { 0%, 45% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 55.5%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld7 { 0%, 48.3% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 58.8%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld8 { 0%, 51.7% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 62.2%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ld9 { 0%, 55% { opacity: 0; transform: translateY(calc(-16 * var(--u))); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); } 65.5%, 91.7% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    @keyframes ldc { 0% { opacity: 0; } 68% { opacity: 1; } 73.6% { opacity: 0; } 79.2% { opacity: 1; } 91.7% { opacity: 1; animation-timing-function: linear; } 100% { opacity: 0; } }
+    /* ready: the figure finishes (loadingscript), then the screen dissolves */
+    #loading.loaded {
+      animation: fade-out .1s ease-in-out;
+      animation-fill-mode: forwards;
+    }
+    #loading.ld-out {
+      animation: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms cubic-bezier(0.4, 0, 1, 1) 50ms; /* duration-normal, timing-exit */
+    }
+    #loading.ld-out div.messaging {
+      opacity: 0;
+      transform: translateY(-54%) scale(0.985);
+      transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1); /* duration-fast/normal, timing-exit/ease */
+    }
+    #loading.ld-out.ld-quick {
+      transition: opacity 150ms linear;
+    }
+    #loading.ld-out.ld-quick div.messaging {
+      transform: translateY(-54%);
+      transition: opacity 150ms linear;
+    }
+    @keyframes fade-out {
+      0% {
+        opacity: 1;
+      }
+      99% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+    /* reduced motion: a still, built page and a quick fade */
+    @media (prefers-reduced-motion: reduce) {
+      #loading .ld-l,
+      #loading .ld-caret {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <noscript>
+    <!-- without JavaScript the site never finishes loading, so drop the
+         loading screen and show the page the server rendered -->
+    <style>
+      #loading {
+        display: none !important;
+      }
+      haxcms-site-builder {
+        visibility: visible !important;
+      }
+    </style>
+  </noscript>
+  <script id="loadingscript">
+    globalThis.dataLayer = globalThis.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function () {
+      var loadingDismissed = false;
+      var analyticsLoaded = false;
+      // Google Analytics waits for the visitor: it loads only once the one
+      // HAX consent store (HaxConsent: localStorage "hax-consent", service
+      // "google-analytics") says "allow". No site setting skips this; the
+      // hax-consent-gate bar asks whenever a gaID is set.
+      var analyticsListening = false;
+      function analyticsConsent() {
+        try {
+          var choices = JSON.parse(
+            localStorage.getItem('hax-consent') || '{}'
+          );
+          return (choices && choices['google-analytics']) || null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function loadAnalyticsFromManifest() {
+        if (analyticsLoaded) {
+          return;
+        }
+        var gaid = null;
+        if (
+          globalThis.HAXCMS &&
+          globalThis.HAXCMS.requestAvailability &&
+          globalThis.HAXCMS.requestAvailability().store.getManifest()
+        ) {
+          gaid =
+            globalThis.HAXCMS.requestAvailability().store.getManifest()
+              .metadata.site.settings.gaID || null;
+        }
+        // same format check the server applies before printing an ID
+        if (!gaid || !/^(UA-\d+-\d+|G-[A-Za-z0-9_-]+)$/.test(gaid)) {
+          return;
+        }
+        if (!analyticsListening) {
+          analyticsListening = true;
+          globalThis.addEventListener('hax-consent-changed', function (e) {
+            if (!e.detail || e.detail.service !== 'google-analytics') {
+              return;
+            }
+            // withdrawing stops measurement without a reload
+            globalThis['ga-disable-' + gaid] = e.detail.value !== 'allow';
+            if (e.detail.value === 'allow') {
+              loadAnalyticsFromManifest();
+            }
+          });
+        }
+        if (analyticsConsent() !== 'allow') {
+          return;
+        }
+        analyticsLoaded = true;
+        globalThis['ga-disable-' + gaid] = false;
+        gtag('config', gaid);
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaid;
+        document.body.appendChild(script);
+      }
+      // The loading figure is a page that builds itself, on a loop of CSS
+      // animations (the ld* keyframes in #loadingstyles) while the site loads.
+      function dissolveLoading(loadingEl, quick) {
+        // .loaded is still how HAX says "ready" to themes; .ld-out is the fade
+        loadingEl.classList.add('loaded', 'ld-out');
+        if (quick) {
+          loadingEl.classList.add('ld-quick');
+        }
+        loadingEl.setAttribute('aria-busy', 'false');
+        setTimeout(function () {
+          loadingEl.setAttribute('hidden', 'hidden');
+        }, quick ? 200 : 350);
+      }
+      function revealSite(loadingEl) {
+        // The site is ready, so get out of the way at once. Waiting for the
+        // build animation to finish first kept rendered content hidden for up
+        // to ~900ms more on slow devices.
+        dissolveLoading(loadingEl, true);
+      }
+      // haxtheweb/issues#3431: a safety net for a page that never announces
+      // its body. It used to lift 2.5 s after haxcms-ready whatever the theme
+      // held, which showed an empty theme whenever the theme took longer to
+      // load. Now it waits until the theme holds something and is no longer
+      // busy (page content, a 404 or an internal route all count), and gives
+      // up 10 s after haxcms-ready.
+      function hideWhenSettled(delay) {
+        var waited = delay;
+        function check() {
+          var theme = document.querySelector('haxcms-site-builder > .haxcms-theme-element');
+          if ((theme && theme.childNodes.length > 0 && !theme.hasAttribute('aria-busy')) || waited >= 10000) {
+            hideLoading();
+            return;
+          }
+          waited += 250;
+          setTimeout(check, 250);
+        }
+        setTimeout(check, delay);
+      }
+      function hideLoading() {
+        if (loadingDismissed) {
+          return;
+        }
+        loadingDismissed = true;
+        var loadingEl = document.querySelector('#loading');
+        if (!loadingEl) {
+          return;
+        }
+        globalThis.requestAnimationFrame(function () {
+          globalThis.requestAnimationFrame(function () {
+            revealSite(loadingEl);
+          });
+        });
+      }
+      globalThis.addEventListener(
+        'json-outline-schema-active-body-changed',
+        function () {
+          hideLoading();
+        },
+        { once: true }
+      );
+      globalThis.addEventListener(
+        'haxcms-ready',
+        function () {
+          setTimeout(function () {
+            loadAnalyticsFromManifest();
+          }, 150);
+          hideWhenSettled(2500);
+        },
+        { once: true }
+      );
+    })();
+  </script>
+  <link rel="service-desc" type="application/vnd.oai.openapi+json" href="./openapi.json" />
+</head>
+<body vocab="http://schema.org/" prefix="oer:http://oerschema.org cc:http://creativecommons.org/ns dc:http://purl.org/dc/terms/">
+  <section role="status" id="loading" aria-busy="true">
+    <div class="messaging">
+      <div class="ld-fig" aria-hidden="true">
+        <span class="ld-back" style="--x:78;--y:0;--w:168;--h:192"></span>
+        <span class="ld-page" style="--x:66;--y:6;--w:168;--h:198"></span>
+        <span class="ld-l ld-h ld1" style="--x:80;--y:22;--w:140;--h:16"></span>
+        <span class="ld-l ld2" style="--x:80;--y:50;--w:132;--h:5"></span>
+        <span class="ld-l ld3" style="--x:80;--y:61;--w:140;--h:5"></span>
+        <span class="ld-l ld4" style="--x:80;--y:72;--w:96;--h:5"></span>
+        <span class="ld-l ld-img ld5" style="--x:80;--y:90;--w:140;--h:56"></span>
+        <span class="ld-l ld-thumb ld6" style="--x:80;--y:158;--w:42;--h:34"></span>
+        <span class="ld-l ld7" style="--x:132;--y:160;--w:88;--h:5"></span>
+        <span class="ld-l ld8" style="--x:132;--y:171;--w:88;--h:5"></span>
+        <span class="ld-l ld9" style="--x:132;--y:182;--w:60;--h:5"></span>
+        <span class="ld-caret" style="--x:196;--y:179;--w:2;--h:11"></span>
+      </div>
+      <p class="ld-label">Loading...</p>
+    </div>
+  </section>
+  <haxcms-site-builder id="site" file="site.json?2GQKWcJ3ni0xrL2X4_Dw_Sr9SeXqY2Sk3XblmvHVArA"><main>
+<h1>Home</h1>
+
+<p>This site was made out of thin air with no install.</p>
+<video-player source="https://www.youtube.com/watch?v=LrS7dqokTLE" data-width="75" data-margin="center" resource="#0d18129d-8f38-da7b-2a9c-7ec99c5135e3" prefix="oer:http://oerschema.org/ schema:http://schema.org/ dc:http://purl.org/dc/terms/ foaf:http://xmlns.com/foaf/0.1/ cc:http://creativecommons.org/ns# bib:http://bib.schema.org " accent-color="grey" typeof="oer:MediaObject" crossorigin="anonymous" sticky-corner="none" lang="en" source-data="[{&quot;src&quot;:&quot;https://www.youtube.com/embed/LrS7dqokTLE&quot;,&quot;type&quot;:&quot;&quot;}]"><div slot="prog-fallback" data-prog-fallback=""><p><a href="https://www.youtube.com/watch?v=LrS7dqokTLE">https://www.youtube.com/watch?v=LrS7dqokTLE</a></p></div></video-player>
+
+</main>
+<aside aria-label="Site tools" data-haxcms-agent-tools>
+<form role="search" method="get" action="/x/displays/search" toolname="search_site" tooldescription="Search this site's pages by keyword and show the pages that match." toolautosubmit data-haxcms-agent-tool>
+<label for="haxcms-tool-search">Search this site</label>
+<input id="haxcms-tool-search" type="search" name="search" required toolparamdescription="Words to search for.">
+<button type="submit">Search</button>
+</form>
+</aside></haxcms-site-builder>
+  <script data-haxcms-site-json-preload>
+    // haxcms-site-builder fetches this file first; start the download now so
+    // it is not queued behind the JavaScript that boots the builder
+    (function () {
+      var builder = document.getElementById('site');
+      var file = builder ? builder.getAttribute('file') : '';
+      // a JSON blob instead of a path needs no download
+      if (file && file.charAt(0) !== '{' && document.head) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'fetch';
+        link.href = file;
+        link.crossOrigin = 'anonymous';
+        link.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(link);
+      }
+    })();
+  </script>
+  <script>
+    // reduce FOUC for dark mode so it starts in dark rapidly if selected
+    (function () {
+      try {
+        var ls = globalThis.localStorage;
+        var dark = null;
+        // the site's own choice: hax.darkMode in the user-scaffold profile
+        try {
+          var m = JSON.parse((ls && ls.getItem('user-scaffold-ltMemory')) || '{}');
+          var p = m && m.profile && m.profile.preferences;
+          if (p && typeof p['hax.darkMode'] === 'boolean') {
+            dark = p['hax.darkMode'];
+          }
+        } catch (e) {}
+        // the key it was kept under before
+        if (dark === null && ls && ls.getItem('app-hax-darkMode') !== null) {
+          dark = ls.getItem('app-hax-darkMode') === 'true';
+        }
+        if (dark === null) {
+          dark = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+        // always one of the two: a light site stays light on a dark system
+        document.body.classList.toggle('dark-mode', dark);
+        document.body.classList.toggle('light-mode', !dark);
+      } catch (e) {}
+    })();
+    globalThis.MicroFrontendRegistryConfig = globalThis.MicroFrontendRegistryConfig || {};
+    globalThis.HAXCMSContext="published";globalThis.__appCDN=globalThis.__appCDN || "./";</script>
+  <script src="./build-haxcms.js"></script>
+  <script src="./build.js"></script>
+</body>
+</html>
